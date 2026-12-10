@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFFpay — Offline UPI Mesh Demo</title>
+    <link rel="stylesheet" href="styles.css" th:href="@{/styles.css}">
+</head>
+<body id="top">
+
+<header class="top-nav-shell">
+    <div class="container app-header">
+        <div class="brand-wrap">
+            <div class="brand-box">
+                <img src="offpay-logo.jpg" th:src="@{/offpay-logo.jpg}" alt="OFFpay" class="brand-logo-img">
+            </div>
+            <div class="brand-meta">
+                <h1 class="sr-only">OFFpay</h1>
+                <span class="brand-badge">Offline UPI Mesh</span>
+            </div>
+        </div>
+
+        <nav class="top-nav" aria-label="Primary navigation">
+            <a href="#top" class="nav-item active">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="#mesh-section" class="nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+                <span>Mesh</span>
+            </a>
+            <a href="#ledger-section" class="nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>History</span>
+            </a>
+            <a href="#log-section" class="nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5"/>
+                    <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+                <span>Logs</span>
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" id="headerQrBtn" class="icon-btn qr-header-btn" onclick="openQrModal()" title="Scan UPI QR" aria-label="Open QR scanner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                    <line x1="7" y1="12" x2="17" y2="12"/>
+                </svg>
+                <span class="qr-btn-label">Scan</span>
+            </button>
+            <button type="button" id="themeToggle" class="icon-btn theme-btn" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Toggle dark and light mode">
+                <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg id="themeIconSun" class="hidden-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+            <a href="#log-section" class="icon-btn" title="Activity Log" aria-label="Activity Log">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span class="notify-dot"></span>
+            </a>
+            <div class="avatar-pill" title="Demo Mesh Node">
+                <span>OM</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container main-content">
+    <section class="hero-greeting">
+        <h2>Ready for offline payment? 👋</h2>
+        <p class="small">
+            Send money in a basement with zero internet. Encrypted packets gossip from phone to phone
+            until one with 4G reaches the backend.
+        </p>
+    </section>
+
+    <div class="grid grid-2 workspace-grid" id="mesh-section">
+        <div class="controls">
+            <div class="controls-header">
+                <div class="controls-title-row">
+                    <div class="bank-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"/>
+                            <path d="M3 10h18"/>
+                            <path d="M5 6l7-3 7 3"/>
+                            <path d="M4 10v11"/>
+                            <path d="M20 10v11"/>
+                            <path d="M8 14v3"/>
+                            <path d="M12 14v3"/>
+                            <path d="M16 14v3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="controls-heading">🎬 Demo Flow</h3>
+                        <span class="small">•••• Mesh Network Active</span>
+                    </div>
+                </div>
+                <button class="danger" onclick="resetMesh()">🗑 Reset Mesh + Cache</button>
+            </div>
+
+            <div class="vertical-stack">
+                <div class="flow-step step-mint">
+                    <div class="step-label">
+                        <span class="step-num">1</span>
+                        <div>
+                            <strong>Compose payment</strong>
+                            <span class="small">(simulates sender phone)</span>
+                        </div>
+                    </div>
+                    <div class="compose-grid">
+                        <div class="field-group">
+                            <label class="small" for="senderVpa">From</label>
+                            <select id="senderVpa">
+                                <option>alice@demo</option>
+                                <option>bob@demo</option>
+                                <option>carol@demo</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label class="small" for="receiverVpa">To</label>
+                            <select id="receiverVpa">
+                                <option>bob@demo</option>
+                                <option>carol@demo</option>
+                                <option>alice@demo</option>
+                                <option>dave@demo</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label class="small" for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" value="500">
+                        </div>
+                        <div class="field-group">
+                            <label class="small" for="pin">PIN</label>
+                            <input type="text" id="pin" value="1234" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="step-action">
+                        <button class="btn-full" onclick="sendPacket()">📤 Inject into Mesh</button>
+                    </div>
+                </div>
+
+                <div class="flow-step step-lavender">
+                    <div class="step-row-split">
+                        <div class="step-label">
+                            <span class="step-num">2</span>
+                            <div>
+                                <strong>Gossip</strong>
+                                <p class="small">Packets hop device-to-device</p>
+                            </div>
+                        </div>
+                        <button class="secondary" onclick="gossip()">🔄 Run Gossip Round</button>
+                    </div>
+                </div>
+
+                <div class="flow-step step-peach">
+                    <div class="step-row-split">
+                        <div class="step-label">
+                            <span class="step-num">3</span>
+                            <div>
+                                <strong>Bridge node walks outside, hits 4G</strong>
+                                <p class="small">(parallel — exercises idempotency)</p>
+                            </div>
+                        </div>
+                        <button class="secondary" onclick="flushBridges()">📡 Bridges Upload to Backend</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vertical-stack">
+            <div class="card">
+                <h2>📱 Mesh Devices</h2>
+                <div id="devices" class="box-panel"></div>
+            </div>
+
+            <div class="card">
+                <h2>🏦 Account Balances</h2>
+                <div class="table-wrap box-panel">
+                    <table id="accounts-table">
+                        <thead><tr><th>VPA</th><th>Holder</th><th>Balance</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p class="small cache-pill" id="cacheInfo"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card section-gap" id="ledger-section">
+        <h2>📜 Transaction Ledger</h2>
+        <div class="table-wrap box-panel">
+            <table id="tx-table">
+                <thead><tr>
+                    <th>ID</th><th>From</th><th>To</th><th>Amount</th>
+                    <th>Status</th><th>Bridge</th><th>Hops</th><th>Settled</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card section-gap" id="log-section">
+        <h2>🪵 Activity Log</h2>
+        <div id="log"></div>
+    </div>
+</div>
+
+<div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+    <div class="qr-modal-backdrop" onclick="closeQrModal()"></div>
+    <div class="qr-modal-card">
+        <div class="qr-modal-head">
+            <h3 id="qrModalTitle">📷 Scan UPI QR (Offline Mesh)</h3>
+            <button type="button" class="icon-btn" onclick="closeQrModal()" aria-label="Close QR scanner">✕</button>
+        </div>
+        <p class="small">Select a demo merchant/peer QR or paste a UPI QR payload to auto-fill payment details.</p>
+        <div class="qr-presets">
+            <button type="button" class="secondary" onclick="applyQrPreset('bob@demo', 500)">QR: bob@demo (₹500)</button>
+            <button type="button" class="secondary" onclick="applyQrPreset('carol@demo', 250)">QR: carol@demo (₹250)</button>
+            <button type="button" class="secondary" onclick="applyQrPreset('dave@demo', 1000)">QR: dave@demo (₹1,000)</button>
+        </div>
+        <div class="qr-manual">
+            <label class="small" for="qrUriInput">Or paste UPI URI</label>
+            <div class="qr-input-row">
+                <input type="text" id="qrUriInput" placeholder="upi://pay?pa=bob@demo&am=350">
+                <button type="button" onclick="parseQrUri()">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const THEME_STORAGE_KEY = 'offpay-theme';
+const POLL_INTERVAL_MS = 3000;
+
+function log(message) {
+    const logElement = document.getElementById('log');
+    logElement.textContent = `[${new Date().toLocaleTimeString()}] ${message}\n${logElement.textContent}`;
+}
+
+function formatInr(value) {
+    return `₹${parseFloat(value).toFixed(2)}`;
+}
+
+async function requestJson(url, options) {
+    const response = await fetch(url, options);
+    return response.json();
+}
+
+function renderDevices(meshState) {
+    const devicesContainer = document.getElementById('devices');
+    devicesContainer.innerHTML = meshState.devices.map(device => `
+        <div class="device ${device.hasInternet ? 'bridge' : 'offline'}">
+            <div class="device-top">
+                <strong>${device.deviceId}</strong>
+                <span class="badge ${device.hasInternet ? 'badge-online' : 'badge-offline'}">
+                    ${device.hasInternet ? '🌐 4G' : '🚫 OFFLINE'}
+                </span>
+            </div>
+            <span class="small">holding ${device.packetCount} packet(s)</span>
+            <div class="packet-list">${device.packetIds.map(id => `<span class="packet-id">${id}</span>`).join('')}</div>
+        </div>
+    `).join('');
+    document.getElementById('cacheInfo').textContent =
+        `Idempotency cache size: ${meshState.idempotencyCacheSize}`;
+}
+
+function renderAccounts(accounts) {
+    document.querySelector('#accounts-table tbody').innerHTML = accounts.map(account => `
+        <tr>
+            <td>${account.vpa}</td>
+            <td>${account.holderName}</td>
+            <td class="balance">${formatInr(account.balance)}</td>
+        </tr>
+    `).join('');
+}
+
+function renderTransactions(transactions) {
+    document.querySelector('#tx-table tbody').innerHTML = transactions.map(tx => `
+        <tr>
+            <td>${tx.id}</td>
+            <td>${tx.senderVpa}</td>
+            <td>${tx.receiverVpa}</td>
+            <td class="balance">${formatInr(tx.amount)}</td>
+            <td class="status-${tx.status}">${tx.status}</td>
+            <td>${tx.bridgeNodeId}</td>
+            <td>${tx.hopCount}</td>
+            <td class="small">${new Date(tx.settledAt).toLocaleTimeString()}</td>
+        </tr>
+    `).join('');
+}
+
+async function refresh() {
+    try {
+        const meshState = await requestJson('/api/mesh/state');
+        renderDevices(meshState);
+
+        const accounts = await requestJson('/api/accounts');
+        renderAccounts(accounts);
+
+        const transactions = await requestJson('/api/transactions');
+        renderTransactions(transactions);
+    } catch (_ignored) {
+        // Polling fails silently when static preview runs without the Spring Boot backend.
+    }
+}
+
+async function sendPacket() {
+    const payload = {
+        senderVpa: document.getElementById('senderVpa').value,
+        receiverVpa: document.getElementById('receiverVpa').value,
+        amount: parseFloat(document.getElementById('amount').value),
+        pin: document.getElementById('pin').value,
+        ttl: 5,
+        startDevice: 'phone-alice'
+    };
+    const result = await requestJson('/api/demo/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    log(`📤 Packet ${result.packetId.substring(0, 8)} encrypted & injected at ${result.injectedAt} (TTL ${result.ttl})`);
+    log(`   ciphertext (truncated): ${result.ciphertextPreview}`);
+    refresh();
+}
+
+async function gossip() {
+    const result = await requestJson('/api/mesh/gossip', { method: 'POST' });
+    log(`🔄 Gossip: ${result.transfers} transfer(s) — ${JSON.stringify(result.deviceCounts)}`);
+    refresh();
+}
+
+async function flushBridges() {
+    const result = await requestJson('/api/mesh/flush', { method: 'POST' });
+    log(`📡 ${result.uploadsAttempted} bridge upload(s):`);
+    result.results.forEach(uploadResult => {
+        const reasonSuffix = uploadResult.reason ? ` (${uploadResult.reason})` : '';
+        log(`   ${uploadResult.bridgeNode} packet ${uploadResult.packetId} → ${uploadResult.outcome}${reasonSuffix}`);
+    });
+    refresh();
+}
+
+async function resetMesh() {
+    await fetch('/api/mesh/reset', { method: 'POST' });
+    log('🗑 mesh + idempotency cache cleared');
+    refresh();
+}
+
+const navLinks = document.querySelectorAll('.top-nav .nav-item');
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+    });
+});
+
+function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    document.getElementById('themeIconMoon').classList.toggle('hidden-icon', isDark);
+    document.getElementById('themeIconSun').classList.toggle('hidden-icon', !isDark);
+    document.getElementById('themeToggle').title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+}
+
+function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const nextTheme = isDark ? 'light' : 'dark';
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    applyTheme(nextTheme);
+}
+
+function openQrModal() {
+    document.getElementById('qrModal').hidden = false;
+}
+
+function closeQrModal() {
+    document.getElementById('qrModal').hidden = true;
+}
+
+function applyQrPreset(vpa, amount) {
+    document.getElementById('receiverVpa').value = vpa;
+    document.getElementById('amount').value = amount;
+    log(`📷 QR scanned: ${vpa} for ₹${amount}`);
+    closeQrModal();
+    document.getElementById('mesh-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function parseQrUri() {
+    const rawUri = document.getElementById('qrUriInput').value.trim();
+    if (!rawUri) return;
+
+    try {
+        const queryString = rawUri.includes('?') ? rawUri.split('?')[1] : rawUri;
+        const params = new URLSearchParams(queryString);
+        const payeeVpa = params.get('pa');
+        const amountParam = params.get('am');
+
+        if (payeeVpa) {
+            const receiverSelect = document.getElementById('receiverVpa');
+            const hasMatchingOption = Array.from(receiverSelect.options).some(
+                option => option.value === payeeVpa || option.text === payeeVpa
+            );
+            if (hasMatchingOption) {
+                receiverSelect.value = payeeVpa;
+            }
+        }
+
+        const parsedAmount = amountParam ? parseFloat(amountParam) : NaN;
+        if (!isNaN(parsedAmount)) {
+            document.getElementById('amount').value = parsedAmount;
+        }
+
+        log(`📷 QR parsed: ${payeeVpa || 'custom'} ${amountParam ? '₹' + amountParam : ''}`);
+        closeQrModal();
+    } catch (_error) {
+        log('⚠️ Invalid QR URI format');
+    }
+}
+
+applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+refresh();
+setInterval(refresh, POLL_INTERVAL_MS);
+</script>
+</body>
+</html>
