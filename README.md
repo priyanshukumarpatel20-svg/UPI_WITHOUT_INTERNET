@@ -285,4 +285,4 @@ GitHub: [@your-username](https://github.com/your-username)
 
 ## 📄 License
 
-Demo code for learning purposes. Add a license of your choice (e.g. MIT) before publishing.
+Demo code for learning purposes.
