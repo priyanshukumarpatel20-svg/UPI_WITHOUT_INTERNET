@@ -281,7 +281,7 @@ A more accurate name for the concept is **mesh-routed deferred settlement**, rat
 ## 👤 Author
 
 **Priyanshu** — B.Tech IT, PSIT Kanpur
-GitHub: [@your-username](https://github.com/your-username)
+
 
 ## 📄 License
 
